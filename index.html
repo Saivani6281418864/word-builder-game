@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Wizard 🪄</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">✨ Word Wizard <span>🪄</span></div>
+      <button id="soundToggle" class="small-btn" aria-label="Toggle sound">🔊 Sound On</button>
+    </header>
+
+    <section id="homeScreen" class="screen active">
+      <div class="orb">🪄</div>
+      <p class="eyebrow">A magical word adventure</p>
+      <h1>Word <span>Wizard</span></h1>
+      <p class="intro">Unscramble letters, discover hidden words, and become a master of magic!</p>
+      <div class="home-actions">
+        <button id="startBtn" class="primary-btn">Start Game <span>➜</span></button>
+        <button id="howBtn" class="secondary-btn">How to Play</button>
+      </div>
+      <p class="best-score">🏆 Best score: <strong id="homeBest">0</strong></p>
+      <div id="howPanel" class="how-panel hidden">
+        <h3>📜 How to play</h3>
+        <p>Choose a level, then arrange the scrambled letters to make the correct word. Tap letters or drag them into the answer slots. Use hints when you need help, and beat the timer to earn points!</p>
+      </div>
+    </section>
+
+    <section id="levelScreen" class="screen">
+      <p class="eyebrow">Choose your challenge</p>
+      <h2>Select a Level</h2>
+      <div class="level-grid">
+        <button class="level-card easy" data-level="Easy"><span>🌱</span><b>Easy</b><small>Short words · 30 seconds</small></button>
+        <button class="level-card medium" data-level="Medium"><span>🌙</span><b>Medium</b><small>Tricky words · 25 seconds</small></button>
+        <button class="level-card hard" data-level="Hard"><span>🔥</span><b>Hard</b><small>Challenge words · 20 seconds</small></button>
+      </div>
+      <button class="text-btn back-home">← Back to Home</button>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-meta">
+        <span id="levelLabel" class="pill">Easy</span>
+        <span>⭐ Score: <b id="score">0</b></span>
+        <span>🧩 <b id="progress">1 / 5</b></span>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="timer-row"><span>⏳ Time left</span><strong id="timer">30</strong></div>
+      <div class="puzzle-card">
+        <div class="category" id="category">ANIMALS</div>
+        <div class="hint" id="hint">Hint appears here</div>
+        <h2>Unscramble the word!</h2>
+        <div id="answerSlots" class="answer-slots" aria-label="Answer slots"></div>
+        <div id="letterTray" class="letter-tray" aria-label="Scrambled letters"></div>
+        <p id="feedback" class="feedback" aria-live="polite">Choose the letters in the correct order.</p>
+      </div>
+      <div class="game-actions">
+        <button id="hintBtn" class="secondary-btn">💡 Hint (-2)</button>
+        <button id="clearBtn" class="secondary-btn">↶ Clear</button>
+        <button id="checkBtn" class="primary-btn">Check Word</button>
+      </div>
+      <button id="quitBtn" class="text-btn">Quit to Levels</button>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-icon">🏆</div>
+      <p class="eyebrow">Adventure complete</p>
+      <h2>Well done, Word Wizard!</h2>
+      <p class="result-score">Your score: <strong id="finalScore">0</strong></p>
+      <div class="result-stats">
+        <div><b id="correctCount">0</b><span>Correct words</span></div>
+        <div><b id="completedCount">0</b><span>Puzzles played</span></div>
+        <div><b id="bestScore">0</b><span>Best score</span></div>
+      </div>
+      <button id="playAgainBtn" class="primary-btn">Play Again ↻</button>
+      <button id="homeBtn" class="secondary-btn">Home</button>
+    </section>
+    <footer>Made with ✨ for curious minds</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--ink:#f8f5ff;--muted:#c7bddf;--purple:#9b6cff;--pink:#ff70bd;--panel:rgba(32,22,66,.82)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Nunito',sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#44277b 0,transparent 32%),radial-gradient(circle at 85% 80%,#40216e 0,transparent 35%),linear-gradient(135deg,#100d2b,#1a1240 55%,#100d2b);overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#c5a5ff 1px,transparent 1px);background-size:73px 73px,113px 113px;background-position:0 0,35px 48px}
+.app{position:relative;width:min(900px,92%);min-height:100vh;margin:auto;display:flex;flex-direction:column;padding:24px 0 18px}
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:1.25rem;font-weight:900;letter-spacing:.3px}.brand span{color:#ffd66e}
+button{font:inherit;cursor:pointer;border:0;transition:transform .18s,filter .18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:active{transform:scale(.98)}
+.small-btn,.secondary-btn,.primary-btn{border-radius:14px;padding:12px 20px;font-weight:900}
+.small-btn{background:#ffffff18;color:white;border:1px solid #ffffff30;padding:9px 13px;font-size:.85rem}
+.screen{display:none;flex:1;align-content:center;text-align:center;padding:34px 12px}.screen.active{display:grid;justify-items:center;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.orb{font-size:4.5rem;filter:drop-shadow(0 0 20px #b58aff);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(7deg)}}
+.eyebrow{color:#d2baff;text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:900;margin:12px 0}
+h1{font-size:clamp(3rem,9vw,5.7rem);line-height:1;margin:4px 0 15px;font-weight:900;letter-spacing:-3px}
+h1 span{background:linear-gradient(90deg,#ff8ed1,#b89aff,#77dcff);background-clip:text;color:transparent}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0 22px}
+.intro{max-width:510px;color:var(--muted);font-size:1.08rem;line-height:1.7;margin:0 auto 26px}
+.home-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.primary-btn{color:#23133f;background:linear-gradient(100deg,#ffd66e,#ff9fcf);box-shadow:0 8px 25px #ff9fcf35}
+.primary-btn span{margin-left:10px}.secondary-btn{color:white;background:#ffffff16;border:1px solid #ffffff35}
+.best-score{color:var(--muted);margin-top:24px}.best-score strong{color:#ffdb78}
+.how-panel{max-width:530px;margin-top:18px;padding:18px 22px;background:var(--panel);border:1px solid #ffffff25;border-radius:18px;text-align:left;line-height:1.6;color:var(--muted)}
+.how-panel h3{color:white;margin:0 0 5px}.how-panel p{margin:0}.hidden{display:none}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:min(700px,100%);margin:10px 0 25px}
+.level-card{min-height:190px;border:1px solid #ffffff30;border-radius:22px;color:white;background:linear-gradient(145deg,#ffffff20,#ffffff08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 35px #0002}
+.level-card span{font-size:2.7rem}.level-card b{font-size:1.35rem}.level-card small{color:#d2c7e8}.easy{border-bottom:4px solid #6de6b2}.medium{border-bottom:4px solid #b99aff}.hard{border-bottom:4px solid #ff8d9f}
+.text-btn{background:transparent;color:#cdbdf0;padding:10px;font-weight:800}
+.game-meta{width:min(650px,100%);display:flex;justify-content:space-between;gap:10px;align-items:center;color:#ddd3f4;font-weight:800}
+.pill{background:#ffffff20;padding:7px 14px;border-radius:30px;color:#ffdb80}
+.progress-track{width:min(650px,100%);height:8px;background:#ffffff20;border-radius:10px;margin:15px 0 12px;overflow:hidden}
+#progressBar{height:100%;width:20%;background:linear-gradient(90deg,#ff8ecb,#a98bff);border-radius:10px;transition:width .3s}
+.timer-row{width:min(650px,100%);display:flex;justify-content:space-between;color:#d7ccef;margin-bottom:12px}.timer-row strong{color:#ffdb78;font-size:1.2rem}
+.puzzle-card{width:min(650px,100%);padding:25px 22px;background:var(--panel);border:1px solid #ffffff26;border-radius:25px;box-shadow:0 20px 55px #0003}
+.category{font-size:.72rem;letter-spacing:2px;color:#c4a7ff;font-weight:900}.hint{color:#c9bfdc;margin:7px 0 14px}
+.puzzle-card h2{font-size:1.5rem;margin:0 0 18px}
+.answer-slots,.letter-tray{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;min-height:53px}
+.answer-slots{margin-bottom:20px}
+.letter{width:43px;height:48px;border-radius:12px;background:linear-gradient(145deg,#fff,#e7dfff);color:#39245e;font-size:1.35rem;font-weight:900;box-shadow:0 5px 0 #b9a5d9;display:grid;place-items:center}
+.slot{width:43px;height:48px;border:2px dashed #9f88c9;border-radius:12px;color:#fff;background:#ffffff0c;font-size:1.25rem;font-weight:900}
+.slot.filled{border-style:solid;background:#8c69c9}
+.letter.used{opacity:.25;pointer-events:none}
+.feedback{min-height:25px;color:#d8c9f5;font-weight:800;margin:17px 0 0}
+.feedback.good{color:#7ff0b7}.feedback.bad{color:#ff9cae}
+.game-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}.game-actions button{padding:11px 17px}
+.result-icon{font-size:4rem}.result-score{font-size:1.25rem;color:#d6c9ee}.result-score strong{color:#ffdc7a;font-size:2rem}
+.result-stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:15px 0 25px}
+.result-stats div{min-width:120px;padding:16px;background:#ffffff13;border:1px solid #ffffff20;border-radius:16px;display:grid;gap:4px}
+.result-stats b{font-size:1.5rem;color:#ffda83}.result-stats span{font-size:.8rem;color:#c9bfdc}
+#resultScreen>.secondary-btn{margin-top:10px}footer{text-align:center;color:#8377a8;font-size:.8rem;padding-top:12px}
+@media(max-width:600px){.app{padding-top:16px}.level-grid{grid-template-columns:1fr;max-width:330px}.level-card{min-height:125px}.level-card span{font-size:2rem}.game-meta{font-size:.82rem}.puzzle-card{padding:20px 12px}.letter,.slot{width:37px;height:43px}.game-actions{gap:7px}.game-actions button{padding:10px 12px;font-size:.88rem}.screen{padding:25px 4px}}
